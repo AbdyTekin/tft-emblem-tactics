@@ -76,14 +76,14 @@ It validates everything and fails loudly. A weekly CI job runs `data:check`, so 
 After a patch:
 
 ```bash
-npm run data:update     # regenerate lib/data/set19.json (pass --latest once live)
+npm run data:update     # regenerate lib/data/set19.json from the live game
 npm run assets:update   # fetch images for any new champion, trait or emblem
 npm test                # rules and data tests catch anything that changed shape
 ```
 
 For a new set:
 
-1. Run the scripts with `--set=<number>` (`--latest` for live, PBE is default while on PBE).
+1. Run the scripts with `--set=<number>`. While the set is only on the PBE, give `data:update` `--pbe` too (`npm run data:update -- --set=<number> --pbe`).
 2. Update `KINDS`, `UNLOCK_DIFFICULTY` and `EXCLUSIVE_VARIANTS` in `scripts/update-data.mjs`.
 3. Review the special mechanics in `lib/game/rules.ts`.
 

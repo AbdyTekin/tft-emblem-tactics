@@ -54,8 +54,8 @@ function pruneStale(dirName, expectedTargets) {
 
 async function main() {
     const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-    const channel = data.meta?.channel === 'latest' ? 'latest' : 'pbe';
-    const baseUrl = `https://explore.communitydragon.org/tft/${channel}/`;
+    // The export update-data.mjs resolves icon paths against, whichever channel the data is from.
+    const baseUrl = 'https://explore.communitydragon.org/tft/pbe/';
 
     const jobs = [
         ...data.champions.map(c => ({ source: c.squareIcon ?? c.tileIcon, target: `champions/${c.id}.webp`, size: 128 })),

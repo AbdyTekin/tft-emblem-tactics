@@ -3,9 +3,9 @@
 // from MetaTFT's Set 19 lookup JSONs and verifies/resolves icon paths against CommunityDragon's
 // standalone TFT client export (explore.communitydragon.org/tft/).
 //
-//   node scripts/update-data.mjs            fetch PBE data and rewrite lib/data/set19.json
-//   node scripts/update-data.mjs --check    exit 1 if live/PBE data differs from the committed file
-//   node scripts/update-data.mjs --latest   use the live channel instead of PBE
+//   node scripts/update-data.mjs            fetch live data and rewrite lib/data/set19.json
+//   node scripts/update-data.mjs --check    exit 1 if live data differs from the committed file
+//   node scripts/update-data.mjs --pbe      use the PBE instead, for a set that isn't live yet
 //   node scripts/update-data.mjs --offline  reuse the download cache in .cache/set19
 //
 // Game mechanics that the generated data can't express (Baron Nashor's two slots, K/DA star-level
@@ -16,7 +16,7 @@ import path from 'path';
 const args = process.argv.slice(2);
 const flag = name => args.includes(`--${name}`);
 const SET = Number(args.find(a => a.startsWith('--set='))?.split('=')[1] ?? 19);
-const CHANNEL = flag('latest') ? 'latest' : 'pbe';
+const CHANNEL = flag('pbe') ? 'pbe' : 'latest';
 const CHECK = flag('check');
 const OFFLINE = flag('offline');
 
@@ -24,7 +24,9 @@ const ROOT = process.cwd();
 const OUT_FILE = path.join(ROOT, 'lib', 'data', `set${SET}.json`);
 const CACHE_DIR = path.join(ROOT, '.cache', `set${SET}`, CHANNEL);
 const METATFT = `https://data.metatft.com/lookups/TFTSet${SET}_${CHANNEL}`;
-const CDRAGON_TFT = `https://explore.communitydragon.org/tft/${CHANNEL}`;
+// Always the PBE export: the live one has almost none of Set 19's images yet. update-assets.mjs
+// downloads from the same place.
+const CDRAGON_TFT = 'https://explore.communitydragon.org/tft/pbe';
 
 // Origin/class split isn't consistently marked on Set 19 bands; unique traits come from their style.
 const KINDS = {
@@ -55,7 +57,7 @@ const TIER_OVERRIDES = {
 // Estimated in-game unlock difficulty for Set 19's 32 unlockable champions:
 //   1 = Easy    (natural trait/item condition hit during normal play)
 //   2 = Medium  (deliberate stage/econ/trait commitment or 2-star 4-cost)
-//   3 = Hard    (deep vertical + exclusivity, 85g econ, streak at Lv8+, or Lv9 8-trait web)
+//   3 = Hard    (deep vertical + exclusivity, 85g econ, streak at Lv8+, or Lv9 9-trait web)
 //   4 = Extreme (multi-stage chase capstone: Baron Nashor 5 instruments + 60k Malzahar dmg; Lv10 Sona)
 const UNLOCK_DIFFICULTY = {
     19: {

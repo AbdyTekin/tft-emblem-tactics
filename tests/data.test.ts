@@ -24,6 +24,14 @@ describe('generated Set 19 data', () => {
         }
     });
 
+    it('gives every champion its own planner code', () => {
+        const owners = new Map<number, string>();
+        for (const c of CHAMPIONS) {
+            assert.equal(owners.get(c.plannerCode), undefined, `${c.name} shares a planner code`);
+            owners.set(c.plannerCode, c.name);
+        }
+    });
+
     it('marks all 32 unlockable champions with difficulty and EN/TR conditions', () => {
         const unlockables = CHAMPIONS.filter(c => c.unlock);
         assert.equal(unlockables.length, 32);

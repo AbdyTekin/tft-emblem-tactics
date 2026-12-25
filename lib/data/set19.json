@@ -2,8 +2,8 @@
   "meta": {
     "set": 19,
     "mutator": "TFTSet19",
-    "patch": "19.1",
-    "channel": "pbe"
+    "patch": "19.2",
+    "channel": "latest"
   },
   "traits": [
     {
@@ -467,7 +467,7 @@
       "icon": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconmask/t_traiticon_19_trickshot.png",
       "names": {
         "en": "Trickshot",
-        "tr": "Trickshot"
+        "tr": "Atış Ustası"
       },
       "emblem": null
     },
@@ -688,7 +688,7 @@
       "icon": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconmask/t_traiticon_19_illbeats.png",
       "names": {
         "en": "Illbeats",
-        "tr": "Illbeats"
+        "tr": "Dokunağmeler"
       },
       "emblem": {
         "apiName": "DA_IllBeats19_Emblem",
@@ -1199,7 +1199,7 @@
       "icon": "tft/plugins/gamefeatures/set_19/content/traits/_traiticons/iconmask/t_traiticon_19_onemonsterband.png",
       "names": {
         "en": "One Monster Band",
-        "tr": "One Monster Band"
+        "tr": "Tek Canavarlık Orkestra"
       },
       "emblem": null
     },
@@ -1400,7 +1400,7 @@
         "difficulty": 1,
         "condition": {
           "en": "2-star Ziggs with 1 item",
-          "tr": "1 eşyaya sahip 2 yıldızlı Ziggs"
+          "tr": "1 eşyaya sahip 2 yıldızlı Ziggs."
         }
       }
     },
@@ -1598,7 +1598,7 @@
         "difficulty": 1,
         "condition": {
           "en": "A Beach Pop champion with 2 items.",
-          "tr": "2 eşyaya sahip bir Plaj Popu şampiyonu."
+          "tr": "2 eşyaya sahip bir Plaj Popu şampiyonuna sahip ol."
         }
       }
     },
@@ -1778,7 +1778,7 @@
         "Classical",
         "Bodyguard"
       ],
-      "plannerCode": 1097,
+      "plannerCode": 1098,
       "squareIcon": "tft/plugins/gamefeatures/set_19/content/champions/nasus/ui/t_19_nasus_teamplanner_portrait.png"
     },
     {
@@ -1813,7 +1813,7 @@
         "Choreographer"
       ],
       "plannerCode": 1059,
-      "squareIcon": "tft/plugins/gamefeatures/set_19/content/champions/renataglasc/ui/t_19_renataglasc_teamplanner_portrait.png"
+      "squareIcon": "tft/plugins/gamefeatures/set_19/content/champions/renataglasc/ui/adjusted/t_set19_renata_portrait_adj_128x128.png"
     },
     {
       "apiName": "DA_Renekton19",
@@ -1848,12 +1848,12 @@
         "Trickshot"
       ],
       "plannerCode": 1061,
-      "squareIcon": "tft/plugins/gamefeatures/set_19/content/champions/samira/ui/t_19_samira_teamplanner_portrait.png",
+      "squareIcon": "tft/plugins/gamefeatures/set_19/content/champions/samira/ui/adjusted/t_set19_samira_portrait_adj_128x128.png",
       "unlock": {
         "difficulty": 1,
         "condition": {
           "en": "2 items on a Classical, Renegade, or Trickshot champion.",
-          "tr": "Bir Klasik, İsyankâr veya Trickshot şampiyonunda 2 eşya."
+          "tr": "2 eşyaya sahip bir Klasik, İsyankâr veya Atış Ustası şampiyonu."
         }
       }
     },
@@ -1900,7 +1900,7 @@
         "difficulty": 1,
         "condition": {
           "en": "Get 5 kills with Hyperpop active.",
-          "tr": "Hiperpop etkinken 5 skor al."
+          "tr": "Hiperpop özelliği etkinken 5 rakip katlet."
         }
       }
     },
@@ -2026,7 +2026,7 @@
         "difficulty": 1,
         "condition": {
           "en": "3 unique K/DA or Renegade champions.",
-          "tr": "3 K/DA veya İsyankâr şampiyon"
+          "tr": "3 farklı K/DA veya İsyankâr şampiyonuna sahip ol."
         }
       }
     },
@@ -2170,7 +2170,7 @@
         "difficulty": 1,
         "condition": {
           "en": "2-star Annie holding 1 item.",
-          "tr": "1 eşyaya sahip 2 yıldızlı Annie"
+          "tr": "2 yıldızlı bir Annie 1 eşyaya sahip olsun."
         }
       }
     },
@@ -2255,7 +2255,7 @@
         "levelRequired": 7,
         "condition": {
           "en": "4 unique Heartsteel or Prodigy champions.",
-          "tr": "4 farklı Heartsteel veya Deha şampiyonu."
+          "tr": "4 farklı Heartsteel veya Deha şampiyonuna sahip ol."
         }
       }
     },
@@ -2348,7 +2348,7 @@
         "levelRequired": 7,
         "condition": {
           "en": "3 items on an Ionic Spark or Hitmaker champion.",
-          "tr": "Bir Ionic Spark veya Prodüktör şampiyonunda 3 eşya."
+          "tr": "3 eşyaya sahip bir Ionic Spark veya Prodüktör şampiyonuna sahip ol."
         }
       }
     },
@@ -2466,7 +2466,7 @@
         "difficulty": 2,
         "condition": {
           "en": "Enemies spend 275 seconds Captivated by Classical.",
-          "tr": "Rakipler Klasik tarafından toplam 275 saniye büyülenmeli."
+          "tr": "Rakiplerin Klasik özelliğiyle 275 saniye boyunca büyülensin."
         }
       }
     },
@@ -2490,8 +2490,8 @@
         "difficulty": 1,
         "levelRequired": 7,
         "condition": {
-          "en": "Field Rock for 3 combats.",
-          "tr": "3 çatışma boyunca Rock birimi ileri sür."
+          "en": "5 unique star levels of Rock or Trickshot.",
+          "tr": "Toplamda 5 yıldızlı farklı Rock veya Atış Ustası birimlerine sahip ol."
         }
       }
     },
@@ -2556,7 +2556,7 @@
         "levelRequired": 7,
         "condition": {
           "en": "6 unique star levels of True Damage or Slayer champions.",
-          "tr": "True Damage veya Biçici şampiyonlarında 6 farklı yıldız seviyesi."
+          "tr": "Toplamda 6 yıldızlı farklı True Damage veya Biçici birimlerine sahip ol."
         }
       }
     },
@@ -2632,7 +2632,7 @@
         "levelRequired": 7,
         "condition": {
           "en": "5 unique Beach Pop or Juggernaut champions.",
-          "tr": "5 farklı Sahil Popu veya Ezergeçer şampiyonuna sahip ol."
+          "tr": "5 farklı Plaj Popu veya Ezergeçer şampiyonuna sahip ol."
         }
       }
     },
@@ -2825,13 +2825,13 @@
       "traits": [
         "Pentakill"
       ],
-      "plannerCode": 1097,
+      "plannerCode": 1099,
       "squareIcon": "tft/plugins/gamefeatures/set_19/content/champions/mordekaiser/ui/t_19_mordekaiser_teamplanner_portrait.png",
       "unlock": {
         "difficulty": 2,
         "condition": {
-          "en": "10 unique star levels of Pentakill.",
-          "tr": "10 farklı Pentakill yıldız seviyesi."
+          "en": "9 unique star levels of Pentakill.",
+          "tr": "Toplamda 9 yıldızlı farklı Pentakill birimlerine sahip ol."
         }
       }
     },
@@ -2931,7 +2931,7 @@
         "difficulty": 2,
         "condition": {
           "en": "A champion of each cost starts in a Beach Pop hex.",
-          "tr": "Her bedelden bir şampiyon çatışmaya Plaj Popu hücresinde başlasın."
+          "tr": "Her bedelden bir şampiyon oyuna bir Plaj Popu hücresinde başlar."
         }
       }
     },
@@ -3014,7 +3014,7 @@
         "levelRequired": 8,
         "condition": {
           "en": "Only 1 champion in the 2 front rows of the battlefield.",
-          "tr": "Savaş alanının ön 2 sırasında yalnızca 1 şampiyon bulunsun."
+          "tr": "Savaş alanının ön iki sırasında yalnızca 1 şampiyon olsun."
         }
       }
     },
@@ -3079,7 +3079,7 @@
         "levelRequired": 8,
         "condition": {
           "en": "Win 4 combats in a row at Level 8+ / Lose 3 combats in a row at Level 8+",
-          "tr": "8. seviye ve üzerindeyken art arda 4 çatışma kazan. / 8. seviye ve üzerindeyken art arda 4 çatışmada mağlup ol."
+          "tr": "8. seviye ve üzerindeyken art arda 4 çatışma kazan. / 8. seviye ve üzerindeyken art arda 3 çatışmada mağlup ol."
         }
       }
     },
@@ -3103,8 +3103,8 @@
         "difficulty": 3,
         "levelRequired": 9,
         "condition": {
-          "en": "Activate 8 or more non-unique traits.",
-          "tr": "8 veya daha fazla eşsiz olmayan özellik etkinleştir."
+          "en": "Activate 9 or more non-unique traits.",
+          "tr": "9 veya daha fazla eşsiz olmayan özellik etkinleştir."
         }
       }
     },
@@ -3128,8 +3128,8 @@
         "difficulty": 4,
         "levelRequired": 10,
         "condition": {
-          "en": "Collab champions are inspired 15 times during player combat.",
-          "tr": "Düet şampiyonları oyunculara karşı çatışmalarda 15 kez ilham kazanır."
+          "en": "Collab champions are inspired 20 times during player combat.",
+          "tr": "Düet şampiyonları oyunculara karşı çatışmalarda 20 kez ilham kazanır."
         }
       }
     }

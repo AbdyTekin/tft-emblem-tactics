@@ -41,8 +41,7 @@ Commit or push only when asked. Pushing `master` deploys to production through V
 
 ## Open items
 
-- **The data is behind the game.** It was generated from the 19.1 PBE. On 2026-12-25 live was on 19.2 and PBE on 19.3. `npm run data:update` also fixes wrong Team Planner codes: `Graves`, `Mordekaiser` and `Nasus` share `0x449` in `lib/data/set19.json`, while upstream now gives each its own.
-- **`--latest` fails for now**, because CommunityDragon's live export has no team planner portrait for Ahri. Once it works, make `latest` the default channel in `scripts/update-data.mjs`.
+- **Images come from CommunityDragon's PBE export**, even though the data is from the live game: its live export has almost none of Set 19's images (checked 2026-12-25). Once it has them, point `scripts/update-data.mjs` and `scripts/update-assets.mjs` at the live one.
 - **CommunityDragon has no structured data for the new client yet**, only textures and text, so the script reads MetaTFT. Switch back once CommunityDragon exports it.
 - **Beach Pop** still has a placeholder `0–300` tier upstream (checked 2026-12-25), so `TIER_OVERRIDES` in the script fills in the real ones. Remove the override once Riot does.
 - Nobody has checked yet that copied Team Planner codes import correctly in the Set 19 client.
