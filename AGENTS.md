@@ -16,7 +16,7 @@ Instructions for AI coding agents.
 The site is only useful if it matches the live game, and mechanics change with every set, so don't rely on what you remember about TFT.
 
 - Check mechanics against `lib/data/set19.json`, `lib/game/rules.ts` and the README's rules table. If they don't settle it, ask.
-- Starting with Set 19 on Riot's standalone Unreal Engine TFT client, CommunityDragon's new export (`explore.communitydragon.org/tft/`) only provides textures and localization (no `en_us.json` yet). `scripts/update-data.mjs` pulls structured Set 19 data from MetaTFT's lookups at build/update time and resolves icon paths against `explore.communitydragon.org/tft/` so the static site stays 100% self-hosted. Switch back to CommunityDragon once it exports structured Unreal TFT data, and switch `scripts/update-data.mjs` default channel from `pbe` to `latest` once Patch 19.1 goes live.
+- The README's [Game data](README.md#game-data) section explains where the data comes from and how to update it after a patch.
 
 ## Constraints
 
@@ -41,6 +41,9 @@ Commit or push only when asked. Pushing `master` deploys to production through V
 
 ## Open items
 
-- Do copied Team Planner codes import correctly in the standalone Set 19 TFT client? In the PBE 19.1 lookup, `Graves`, `Mordekaiser` and `Nasus` all currently share planner code `0x449` (`1097`), so re-run `npm run data:update` when live 19.1 ships and verify imports in-game.
-- Beach Pop's PBE asset currently has a placeholder `0–300` tier overridden in `scripts/update-data.mjs` (`TIER_OVERRIDES`); verify once Riot replaces it on live 19.1.
+- **The data is behind the game.** It was generated from the 19.1 PBE. On 2026-12-25 live was on 19.2 and PBE on 19.3. `npm run data:update` also fixes wrong Team Planner codes: `Graves`, `Mordekaiser` and `Nasus` share `0x449` in `lib/data/set19.json`, while upstream now gives each its own.
+- **`--latest` fails for now**, because CommunityDragon's live export has no team planner portrait for Ahri. Once it works, make `latest` the default channel in `scripts/update-data.mjs`.
+- **CommunityDragon has no structured data for the new client yet**, only textures and text, so the script reads MetaTFT. Switch back once CommunityDragon exports it.
+- **Beach Pop** still has a placeholder `0–300` tier upstream (checked 2026-12-25), so `TIER_OVERRIDES` in the script fills in the real ones. Remove the override once Riot does.
+- Nobody has checked yet that copied Team Planner codes import correctly in the Set 19 client.
 - Comparing or pinning teams and adding strategies were left out because they need a product decision. Ask before building them.
